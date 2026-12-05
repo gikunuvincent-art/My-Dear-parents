@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lange="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width = device-width",
+initial-scale="1.0">
+<style>
+* {
+    margin:0;
+    padding: 0;
+    box-sizing:border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px 15px;
+    display:flex;
+    justify-content:center;
+    align-items: center;
+    overflow-x: hidden;
+    background:linear-gradient(135deg,
+    #130824,#49205f,#a33d7c);
+    font-family:Georgia, serif;
+    color:White
+}
+
+/*Main card*/
+
+.card{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:550px;
+    padding:35px 25px;
+    text-align:center;
+    background:rgba(255,255,255,0.11);
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:25px;
+    box-shadow:0 15px 50px rgba(0,0,0,0.4);
+    backdrop-filter:blur(12px);
+}
+.heart{
+    font-size:65px;
+    animation:heartbeat 1.2s infinite;
+}
+@keyframes heartbeat {
+    50% {transform: scale(1.2);}
+}
+h1{
+    color:#ffd6ed;
+    margin:20px 0;
+    text-shadow:0 0 15px #ff75b5;
+    animation:dance 2s infinite ease-in-out;
+}
+@keyframes dance{
+    50%{
+        transform:translateY(-8px)rotate(2deg);
+    }
+}
+
+/*Dancing letters*/
+
+.dancing-words{
+    display:flex;
+    justify-content: center;
+    flex-wrap:wrap;
+    gap:5px;
+    margin: 20px 0;
+}
+
+.dancing-words span{
+    display: inline-block;
+    font-size:23px;
+    color:#ffc2e1;
+    animation:float 1.5s infinite ease-in-out;
+}
+
+.dancing-words span:nth-child(odd){
+    animation-delay: .3s;
+}
+
+.dancing-words span:nth-child(even){
+    animation-delay: .6s;
+}
+
+@keyframes float {
+    50% {
+        transform:translateY(-12px);
+        color:white;
+    }
+}
+
+/*letter*/
+
+.magic-letter {
+    margin:25px 0;
+    min-height:180px;
+    font-size: 17px;
+    line-height:2;
+    color:#ffe4f2;
+    white-space:pre-wrap;
+    text-shadow:0 0 8px #ff75b5;
+}
+
+.cursor{
+    color:#ff75b5;
+    animation:blink .7s infinite;
+}
+
+@keyframes blink {
+    50% {opacity: 0;}
+}
+
+/*Buttons*/
+
+button {
+    background:linear-gradient(45deg,#ff4fa3,#b84dca);
+    color:white;
+    border:none;
+    padding:14px 24px;
+    margin:10px 5px;
+    border-radius:30px;
+    font-size:15px;
+    cursor:pointer;
+    transition: 3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow:0 0 20px #ff75b5;
+}
+
+/*surprise*/
+
+#surprise {
+    display: none;
+    margin-top: 25px;
+    padding:22px;
+    border-radius:18px;
+    background:rgba(255,117,181,.15);
+    animation: appear 2s ease;
+}
+
+@keyframes appear {
+    from{
+        opacity:0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*Floating decorations*/
+
+.decoration {
+    position:fixed;
+    bottom:-40px;
+    z-index:1;
+    pointer-events: none;
+    animation: rise 9s linear forwards;
+}
+
+@keyframes rise {
+    0% {
+        transform:translate(0) rotate(0);
+        opacity:0;
+    }
+    15% {opacity:1;}
+    100%{
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+footer {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #ffd6ed;
+}
+
+</style>
+</head>
+
+</body>
+
+<div class="card">
+    <div class="heart">❤️</div>
+
+    <h1>To My Amaizing Parents(MILKA AND JULIUS)</h1>
+
+    <div class="dancing-words">
+        <span>T</span>
+        <SPAN>H</SPAN>
+        <span>A</span>
+        <span>N</span>
+        <span>K</span>
+        <span>❤️</span>
+        <span>Y</span>
+        <span>O</span>
+        <span>U</span>
+</div>
+<p>You mean more to me than words can explain. 😁</p>
+
+<button id="startBtn" onclick="startExperience()">
+    💌 For Julius And Milka's eyes only
+</button>
+
+<div class="magic-letter"id="letter"></div>
+
+<span class="cursor" id="cursor"
+style="display:none"></span>
+
+<div id="surprise">
+    <h2>🎁One Last Thing❤️</h2>
+
+    <p>No gift could ever repay everything you have
+        done for me.
+
+        I pray that life gives you the happiness,
+        peace and blessings you deserve'
+
+        Thank you for beleving in me,
+        supporting me and never giving up on me.
+    </p>
+
+        <br><br>
+
+        <strong>
+            YOU ARE SIMPLY THE BEST! ❤️🌹
+        </strong>
+
+        <br><br>
+
+        If I could choose my parent in a thousand lifetimes, I would still choose you. 😍
+    </p>
+</div>
+
+<button onclick="toggleMusic()"id=musicBtn>
+    🎵 Play Melody
+</button>
+
+<button onclick="replayletter()">
+    🔁 Replay Letter
+</button>
+
+<footer>
+    May God grant you Longlife full Of blessing. AMEN🤲
+</footer>
+
+</div>
+
+<script>
+
+    /*Appreciation message */
+
+    const message= `Words may never be enough to expess 
+    how gratefull I am for everything you have done for me.
+    
+    Thank you for your love, sacrifices, guidance,
+    encouragement and for always een there.
+    
+    You have been my strengh even in difficult moments.
+    
+    Your support means more than you will ever know.
+    
+    I may not say it every day, but I appreciate you 
+    more than words can explain.
+
+    I AM GRATEFULL TO HAVE YOU IN MY LIFE.❤️🌹`;
+
+    let letterIndex = 0;
+    let started= false;
+    let decorationTimer;
+
+    /* start the experience*/
+
+    function startExperience() {
+
+        if (started) return;
+
+        started= true;
+
+        document.getElementById("startBtn").style.display=
+        "none";
+
+        document.getElementById("cursor").style.display=
+        "inline";
+
+        try{
+           startMusic();
+        } catch(error) {
+            console.log("melody unavailable:",error);
+        }
+        createDecorations();
+
+        writeLetter();
+    }
+
+    /* Magical typing effect*/
+
+    function writeLetter(){
+
+        if (letterIndex<message.lenghT){
+
+            document.getElementById("letter").textConcent+=
+            message.charArt(letterIndex);
+
+            let delay=message.charArt(letterIndex)==="\n"
+            ? 350 : 65;
+
+            letterIndex++;
+
+            setTimeout(writeLetter, delay);
+
+        }else {
+            document.getElementById("cursor").style.display=
+    "none";
+            document.getElementById("surprise").style.display=
+    "block";
+        }
+    }
+
+    /*Sweet original melody*/
+
+    let audio;
+    let musicPlaying= false;
+    let musicTimer;
+    let noteIndex=0;
+
+    const melody =[
+        523.25,659.25,783.99,659.25,
+        587.33,689.46,880,698.46,
+        523.25,659.25,783.99,1046.50,
+        880,783.99,659.25,523.25
+    ];
+
+    function playNote(frequency){
+        const oscillator =audio.createOscillator();
+        const volume = audio.createGain();
+
+        oscillator.type="sine";
+        oscillator.frequency.value=frequency;
+
+        volume.gain.setValueAtTime(0.001,audio.currentTime);
+
+        volume.gain.exponentialRampToValueAtTime(
+            0.10,audio.currentTime = 0.08
+        );
+
+        volume.gain.exponentialRampToValueAtTime(
+            0.001,audio.currentTime= +0.7
+        );
+
+        oscillator.connect(volume);
+        volume.connect(audio.destination);
+
+        oscillator.start();
+        oscillator.stop(audio.currentTime +0.75);
+    }
+    function startMusic(){
+
+        if(!audio){
+            audio=new (window.Audiocontext||
+            window.webkitAudioComtext)();
+        }
+
+        audio.resume();
+
+        if(musicPlaying) return;
+
+        musicPlaying= true;
+
+        musicTimer= setInterval(()=> {
+
+            playNote(meLody[noteIndex]);
+
+            noteIndex= (noteIndex = 1)% melody.length;
+
+        },500);
+
+        document.getElementById("musicBtn").innerText=
+        "⏸️Pause Melody";
+    }
+
+    function toggleMusic(){
+        if(!audio){
+            audio=new(window,AudioContext)();
+        }
+
+        if(!musicPlaying){
+
+            startMusic();
+        }else{
+
+            clearInterval(musicTimer);
+
+            musicPlaying= false;
+
+            document.getElementById("musicBtn").innerText=
+            "🎵Play Melody";
+        }
+    }
+    /*Floating decorations*/
+
+    function createDecorations(){
+        if(decorationTimer) return;
+
+        const symbols = [
+            "❤️","🌹","✨","😍","🌟","💖"
+        ];
+
+        decorationTimer=setInterval(()=> {
+
+            const item=document.createElement("div");
+
+            item.className="decoration";
+
+            item.innerText=
+            symbols[Math.floor(Math.random()*
+        symbols.length)];
+                item.style.left=Math.random()*100+ "vw";
+
+                item.style.fontSize=
+                (15+ Math.random()*20) +"px";
+
+                item.style.animationDuration=
+                (6+Maths.random()*5)+"s";
+
+                document.body.appendChild(item);
+
+                setTimeout(()=>item.remove(),11000);
+
+        },700);
+    }
+
+    /*Replat the appreciation letter*/
+
+    function replayLetter(){
+
+        letterIndex=0;
+        started=true;
+
+        document.getElementById("letter").textCenter="";
+
+        document.getElementById("surprise").style.display=
+    "none";
+        document.getElementById("cursor").style.display=
+    "inline";
+        document.getElementById("starBtn").style.display=
+    "none";
+
+        writeLetter();
+    }
+
+    </script>
+
+    </body>
+    </html>
